@@ -86,8 +86,11 @@ class ShortConv(nn.Module):
         return x.transpose(1,2)  #B , T , D
 
 class StableLatentMOE(nn.Module):
-    def __init__(self, shared, routed, top_k):
+    def __init__(self, d_model, shared, routed, top_k, hidden_mult=2):
         super().__init__()
+        self.shared  = #?
+        self.routed  = 
+       
 
     def forward(self, x):
    
