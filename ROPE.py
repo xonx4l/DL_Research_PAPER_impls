@@ -19,7 +19,7 @@ def _build_cache(self , x: torch.Tensor):
     theta = 1. / (self.base ** (torch.arange(0, self.d, 2).float() / self.d)).to(x.device)
     seq_idx = torch.arange(seq_len , device = x.device).float().to(x.device)
     idx_theta = torch.einsum('n,d -> nd' , seq_idx , theta)
-    idx_theta2 = torch.cat([idx_theta , idx_theta], dim=-1)
+    idx_theta2 = torch.cat([idx_theta , idx_theta], dim=1)
 
     self.cos_cached = idx_theta2.cos()[:, None , None, :]
     self.sin_cached = idx_theta2.sin()[:, None , None, :]
