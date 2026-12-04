@@ -16,4 +16,8 @@ def _build_cache(self , x: torch.Tensor):
     if self.cos_cached is not None and x.shape[0] <= self.cos_cached.shape[0]:
         return 
     seq_len = x.shape[0]
+    theta = 1. / (self.base ** (torch.arange(0, self.d, 2).float() / self.d)).to(x.device)
+    seq_idx = torch.arange(seq_len , device = x.device).float().to(x.device)
+    idx_theta = torch.einsum('n,d -> nd' , seq_idx , theta)
+    
     
