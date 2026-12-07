@@ -23,5 +23,10 @@ def _build_cache(self , x: torch.Tensor):
 
     self.cos_cached = idx_theta2.cos()[:, None , None, :]
     self.sin_cached = idx_theta2.sin()[:, None , None, :]
+
+def _neg_half(self , x: torch.Tensor):
+    d_2 = self.d // 2
+    # Negated second half of the last dimension followed by the first half
+    return torch.cat([-x[:,:,:,d_2:],x[:,:,:,d_2]], dim=-1)
     
     
