@@ -31,6 +31,8 @@ def _neg_half(self , x: torch.Tensor):
 
 def forward(self , x: torch.Tensor):
     self._build_cache(x)
+
+    x_rope , x_pass = x[..., :self.d] , x[..., self.d:]
     
     
     
