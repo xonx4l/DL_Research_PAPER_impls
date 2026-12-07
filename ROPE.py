@@ -33,6 +33,9 @@ def forward(self , x: torch.Tensor):
     self._build_cache(x)
 
     x_rope , x_pass = x[..., :self.d] , x[..., self.d:]
+    neg_half_x  = self._neg_half(x_rope)
+    x_rope = (x_rope * self.cos_cached[:x.shape[0]]) + (neg_half * self.sin_cached[:x.shape[0]])
+    return torch.cat((x_rope , x_pass) ,  dim=-1)
     
     
     
