@@ -28,5 +28,9 @@ def _neg_half(self , x: torch.Tensor):
     d_2 = self.d // 2
     # Negated second half of the last dimension followed by the first half
     return torch.cat([-x[:,:,:,d_2:],x[:,:,:,d_2]], dim=-1)
+
+def forward(self , x: torch.Tensor):
+    self._build_cache(x)
+    
     
     
