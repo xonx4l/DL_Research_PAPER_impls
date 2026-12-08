@@ -36,6 +36,15 @@ def forward(self , x: torch.Tensor):
     neg_half_x  = self._neg_half(x_rope)
     x_rope = (x_rope * self.cos_cached[:x.shape[0]]) + (neg_half * self.sin_cached[:x.shape[0]])
     return torch.cat((x_rope , x_pass) ,  dim=-1)
+
+class ROPEMultiHeadAttention(MultiHeadAttention):
+    def __init__(self , heads: int, d_model: int, rope_percentage: float = 0.5, dropout_prob : float = 0.0):
+        super().__init__(heads , d_model , dropout_prob)
+
+        d_rope = int(self.d_k * rope_percentage)
+        self.query_rotary_pe = ROPE(d_rope)
+        self.key_rotary_pe = ROPE(d_rope)
+        
     
     
     
