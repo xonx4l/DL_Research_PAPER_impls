@@ -47,6 +47,14 @@ class ROPEMultiHeadAttention(MultiHeadAttention):
 
     def get_scores(self , key: torch.Tensor , query: torch.Tensor):
         return torch.einsum('ibhd,jbhd ->ijbh', self.query_rotary_pe(query) , self.key_rotary_pe(Key))
+
+def _test_rotary():
+    x = torch.tensor([[1,2,3,4], [4,5,6,7], [7,8,9,10]], dtype=torch.float)
+    x = x[:, None , None , :]
+    inspect(x)
+
+    rotary_pe = ROPE(7)
+    inspect(rotary_pe(x))
         
     
     
