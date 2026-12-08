@@ -44,6 +44,9 @@ class ROPEMultiHeadAttention(MultiHeadAttention):
         d_rope = int(self.d_k * rope_percentage)
         self.query_rotary_pe = ROPE(d_rope)
         self.key_rotary_pe = ROPE(d_rope)
+
+    def get_scores(self , key: torch.Tensor , query: torch.Tensor):
+        return torch.einsum('ibhd,jbhd ->ijbh', self.query_rotary_pe(query) , self.key_rotary_pe(Key))
         
     
     
