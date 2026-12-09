@@ -1,1 +1,7 @@
 # Implementation of multi-headed attention (MHA) .
+class PrepareForMultiHeadAttention(nn.module):
+  def __init__(self , d_model: int , heads: int ,d_k: int , bias: bool):
+     super().__init__()
+     self.linear = nn.Linear(d_model , heads * d_K, bias=bias)
+     self.heads = heads
+     self.d_k = d_k
