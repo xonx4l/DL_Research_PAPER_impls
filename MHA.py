@@ -12,3 +12,22 @@ class PrepareForMultiHeadAttention(nn.module):
      head_shape = x.shape[:-1]
      x = self.linear(x)
      x = x.view(*head_shape , self.heads , self.d_k)
+
+class MultiHeadAttention(nn.module):
+  def __init__(self, heads: int, d_model: int, dropout_prob: float = 0.1 , bias: bool = True):
+    super().__init__()
+
+    self.d_K = d_model // heads
+    self.heads = heads
+
+    self.query = PrepareForMultiHeadAttention(d_model , heads , d_k , bias=bias)
+    self.Key = PrepareForMultiHeadAttention(d_model , heads , d_k , bias=bias)
+    self.Value = PrepareForMultiHeadAttention(d_model , heads , d_k , bias=True)
+
+    self.softmax = nn.Softmax(dim=1)
+    self.output = nn.Linear(d_model , d_model)
+    self.dropout = nn.Dropout(Dropout_prob)
+    self.scale = 1 / math.sqrt(self.d_k)
+
+    self.attn = None
+    
