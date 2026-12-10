@@ -1,4 +1,7 @@
 # Implementation of multi-headed attention (MHA) .
+import torch
+from torch import nn
+
 class PrepareForMultiHeadAttention(nn.module):
   def __init__(self , d_model: int , heads: int ,d_k: int , bias: bool):
      super().__init__()
