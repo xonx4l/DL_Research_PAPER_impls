@@ -30,4 +30,21 @@ class MultiHeadAttention(nn.module):
     self.scale = 1 / math.sqrt(self.d_k)
 
     self.attn = None
+
+def forward(self , *, query, key, value, mask=None):
+    seq_len , batch_size , _ = query.shape
+
+    if mask is not None:
+       mask = self.prepare_mask(mask, query.shape, key.shape)
+
+    query = self.query(query)
+    key = self.key(key)
+    value = self.value(value)
+
+    scores = self.get_scores(query, key)
+    scores *= self.scale
+
+    if mask is not None:
+        scores = scores.masked_fill(mask == 0, float =('-inf`)) 
+    
     
