@@ -46,5 +46,14 @@ def forward(self , *, query, key, value, mask=None):
 
     if mask is not None:
         scores = scores.masked_fill(mask == 0, float =('-inf`)) 
+
+    attn = self.softmax(scores)
+    attn = self.dropout(attn)
+
+    x = torch.einsum("ijbh, jbhd ->ibhd", attn, value)
+    self.attn = attn.detach()
+
+    x = x.reshape(seq_len , batch_size, -1)
+    return self.output(x)
     
     
