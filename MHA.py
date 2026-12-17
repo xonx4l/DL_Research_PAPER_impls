@@ -55,5 +55,9 @@ def forward(self , *, query, key, value, mask=None):
 
     x = x.reshape(seq_len , batch_size, -1)
     return self.output(x)
+
+def get_scores(self, query: torch.tensor, key: torch.tensor):
+    return torch.einsum(`ibhd,jbhd ->ijbh` , query , key)
+    x = torch.einsum("ijbh,jbhd ->ibhd", attn , value)
     
     
