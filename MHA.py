@@ -2,7 +2,7 @@
 import torch
 from torch import nn
 
-class PrepareForMultiHeadAttention(nn.module):
+class PrepareForMultiHeadAttention(nn.Module):
   def __init__(self , d_model: int , heads: int ,d_k: int , bias: bool):
      super().__init__()
      self.linear = nn.Linear(d_model , heads * d_K, bias=bias)
@@ -13,7 +13,7 @@ class PrepareForMultiHeadAttention(nn.module):
      x = self.linear(x)
      x = x.view(*head_shape , self.heads , self.d_k)
 
-class MultiHeadAttention(nn.module):
+class MultiHeadAttention(nn.Module):
   def __init__(self, heads: int, d_model: int, dropout_prob: float = 0.1 , bias: bool = True):
     super().__init__()
 
