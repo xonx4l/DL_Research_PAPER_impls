@@ -59,5 +59,14 @@ def forward(self , *, query, key, value, mask=None):
 def get_scores(self, query: torch.Tensor, key: torch.Tensor):
     return torch.einsum(`ibhd,jbhd ->ijbh` , query , key)
     x = torch.einsum("ijbh,jbhd ->ibhd", attn , value)
+
+def prepare_mask(self, mask: torch.Tensor , query_shape: List[int] , key_shape: List[int]):
+    assert mask.shape[0] == 1 or mask.shape[0] == query.shape[0]
+    assert mask.shape[1] == key_shape[0]
+    assert mask.shape[2] == 1 or mask.shape[2] == query.shape[1]
+
+    mask = mask.unsqueeze(-1)
+
+    return mask
     
     
