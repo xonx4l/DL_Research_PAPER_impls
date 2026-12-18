@@ -45,7 +45,7 @@ def forward(self , *, query, key, value, mask=None):
     scores *= self.scale
 
     if mask is not None:
-        scores = scores.masked_fill(mask == 0, float =('-inf`)) 
+        scores = scores.masked_fill(mask == 0, float =('-inf')) 
 
     attn = self.softmax(scores)
     attn = self.dropout(attn)
@@ -57,7 +57,7 @@ def forward(self , *, query, key, value, mask=None):
     return self.output(x)
 
 def get_scores(self, query: torch.Tensor, key: torch.Tensor):
-    return torch.einsum(`ibhd,jbhd ->ijbh` , query , key)
+    return torch.einsum('ibhd,jbhd ->ijbh' , query , key)
     x = torch.einsum("ijbh,jbhd ->ibhd", attn , value)
 
 def prepare_mask(self, mask: torch.Tensor , query_shape: List[int] , key_shape: List[int]):
